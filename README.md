@@ -93,5 +93,3 @@ fc.exe /b d5bug.rom D5bug_gemini_2.bin
 Si la comparación no muestra diferencias, ambos archivos binarios son idénticos byte a byte.
 
 ---
-
-**Usa el código con precaución.**
