@@ -1,0 +1,4 @@
+*.asm linguist-language=Motorola-68K-Assembly
+*.s linguist-language=Motorola-68K-Assembly
+*.a68 linguist-language=Motorola-68K-Assembly
+*.inc linguist-language=Motorola-68K-Assembly
