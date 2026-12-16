@@ -1,1 +1,2 @@
 *.asm linguist-language=Motorola-68K-Assembly
+*.docx diff=pandoc
