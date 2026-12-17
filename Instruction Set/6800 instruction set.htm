@@ -3,6 +3,8 @@
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<meta charset="utf-8">
 
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
 	<meta property="og:url" content="http://www.8bit-era.cz/6800.html">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="6800 instruction set">
@@ -11,7 +13,9 @@
 
 	<title>6800 instruction set</title>
 	<style type="text/css" media="all">
-		#page { font-family: sans-serif; font-size: 12pt; width: 70em; margin: 0 auto;}
+		/*#page { font-family: sans-serif; font-size: 12pt; width: 70em; margin: 0 auto;}*/
+		#page { font-family: sans-serif; font-size: 12pt; max-width: 70em; width: 100%; margin: 0 auto; padding: 0 8px; box-sizing: border-box; }
+
 		#page>* { width: 100%;}
 
 		a { color: black; text-decoration: none; }
@@ -51,6 +55,23 @@
 		@-webkit-keyframes hl { 0% { background-color: #f00; } 100% { background-color: #fff; } }
 		@keyframes hl { 0% { background-color: #f00; } 100% { background-color: #fff; } }
 
+		/* Estilos de la barra de búsqueda y el resaltado */
+		#barra-busqueda {
+			position: sticky; top: 0; z-index: 100;
+			background: #222; color: #fff; padding: 10px;
+			display: flex; gap: 8px; align-items: center;
+			border-radius: 0 0 8px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+		}
+		#buscador-6800 {
+			flex: 1; padding: 10px; font-size: 16px;
+			border: none; border-radius: 4px; outline: none;
+		}
+		#btn-ir {
+			padding: 10px 16px; font-size: 16px; font-weight: bold;
+			background: #d9534f; color: white; border: none; border-radius: 4px; cursor: pointer;
+		}
+		tr.resaltado-busqueda td { background-color: #fff3cd !important; transition: background-color 0.4s; }
+
 	</style>
 	<style type="text/css" media="print">
 		#page { font-size: 7pt; }
@@ -59,6 +80,13 @@
 <body>
 
 <div id="page">
+
+<div id="barra-busqueda">
+  <input type="search" id="buscador-6800" list="lista-6800" placeholder="Buscar instrucción o hex (ej: LDAA, BNE, $86)..." autocomplete="off">
+  <datalist id="lista-6800"></datalist>
+  <button id="btn-ir" type="button">Ir</button>
+</div>
+
 <h1>6800 instruction set (<a href="https://www.8bit-era.cz/">6800 assembler</a>)</h1>
 
 <h2>Alphabet listing of instructions</h2>
@@ -363,4 +391,60 @@
 
 </div>
 
+<script>
+(function() {
+  const input = document.getElementById('buscador-6800');
+  const btn = document.getElementById('btn-ir');
+  const datalist = document.getElementById('lista-6800');
+  const filas = Array.from(document.querySelectorAll('#maxitable tr')).slice(1);
+
+  let mnemoActual = '';
+  const indice = filas.map(tr => {
+    const celdas = tr.querySelectorAll('td');
+    let sintaxis = '', modo = '', hex = '';
+    if (celdas.length >= 12) {
+      mnemoActual = celdas[0].textContent.trim();
+      sintaxis = celdas[1].textContent.trim();
+      modo = celdas[2].textContent.trim();
+      hex = celdas[4].textContent.trim();
+    } else {
+      sintaxis = celdas[0].textContent.trim();
+      modo = celdas[1].textContent.trim();
+      hex = celdas[3].textContent.trim();
+    }
+    const compacto = sintaxis.replace(/\s+/g, '');
+    const opt = document.createElement('option');
+    opt.value = `${sintaxis} (${modo}) — ${hex}`;
+    datalist.appendChild(opt);
+    return { tr, mnemo: mnemoActual, sintaxis, compacto, modo, hex };
+  });
+
+  function saltarAInstruccion() {
+    const q = input.value.trim().toUpperCase();
+    if (!q) return;
+
+    filas.forEach(f => f.classList.remove('resaltado-busqueda'));
+
+    const qHex = q.startsWith('$') ? q : '$' + q;
+    const qSinEspacios = q.replace(/\s+/g, '');
+
+    const match = indice.find(item =>
+      item.hex.toUpperCase() === qHex ||
+      item.sintaxis.toUpperCase().startsWith(q) ||
+      item.compacto.toUpperCase().startsWith(qSinEspacios) ||
+      item.mnemo.toUpperCase() === q ||
+      `${item.sintaxis} (${item.modo}) — ${item.hex}`.toUpperCase() === q
+    );
+
+    if (match) {
+      match.tr.classList.add('resaltado-busqueda');
+      match.tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  btn.addEventListener('click', saltarAInstruccion);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') saltarAInstruccion(); });
+  input.addEventListener('change', saltarAInstruccion);
+})();
+</script>
 </body></html>
