@@ -160,7 +160,7 @@
 	<dt><a name="ACC-desc"><b>ACC</b> - Accumulator</a></dt>
 	<dd>In accumulator addressing, either accumulator A or accumulator B is specified. These are 1- byte instructions.<br><b>Ex: ABA</b> adds the contents of accumulators and stores the result in accumulator A</dd>
 	<dt><a name="IMM-desc"><b>IMM</b> - Immediate</a></dt>
-	<dd>In immediate addressing, operand is located immediately after the opcode in the second byte of the instruction in program memory (except LDS and LDX where the operand is in the second and third bytes of the instruction). These are 2-byte or 3-byte instructions.<br><b>Ex: LDAA #$25</b> loads the number (25)<sub>H</sub> into accumulator A</dd>
+	<dd>In immediate addressing, operand is located immediately after the opcode in the second byte of the instruction in program memory (except CPX, LDS and LDX where the operand is in the second and third bytes of the instruction). These are 2-byte or 3-byte instructions.<br><b>Ex: LDAA #$25</b> loads the number (25)<sub>H</sub> into accumulator A</dd>
 	<dt><a name="DIR-desc"><b>DIR</b> - Direct</a></dt>
 	<dd>In direct addressing, the address of the operand is contained in the second byte of the instruction. Direct addressing allows the user to directly address the lowest 256 bytes of the memory, i.e, locations 0 through 255. Enhanced execution times are achieved by storing data in these locations. These are 2-byte instructions.<br><b>Ex: LDAA $25</b> loads the contents of the memory address (25)<sub>H</sub> into accumulator A</dd>
 	<dt><a name="EXT-desc"><b>EXT</b> - Extended</a></dt>
