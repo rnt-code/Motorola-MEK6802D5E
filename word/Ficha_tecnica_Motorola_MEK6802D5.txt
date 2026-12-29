@@ -1,0 +1,22 @@
+FICHA TÉCNICA DEL DOCUMENTO PLACA DE EVALUACIÓN DEL MICROCOMPUTADOR
+MEK6802D5 MANUAL DEL USUARIO — VERSIÓN EN ESPAÑOL Nota sobre los datos
+de formato. Las dimensiones, márgenes, estilos y cantidades de elementos
+se obtuvieron examinando la estructura interna del archivo DOCX. La
+cantidad de páginas se consigna según la extensión informada para la
+versión final, ya que la paginación puede variar según la versión de
+Word, las fuentes instaladas y la configuración de impresión. Documento
+de referencia técnica Identificación | Motorola MEK6802D5 — Manual del
+usuario Tipo de documento | Manual técnico de hardware y software Idioma
+| Español Autor de la traducción / edición | Ramón Taboada (según
+propiedades del archivo) Extensión | 118 páginas (extensión informada
+para la versión final; no recalculada automáticamente) Formato de página
+| A4 (21,0 × 29,7 cm), orientación vertical Márgenes | Superior e
+inferior: 2,54 cm. Izquierdo y derecho: 1,905 cm Tipografía principal |
+Letter Gothic Std, 10 pt (estilo Normal) Tipografía de listados |
+Consolas, con uso observado principalmente a 9 pt Estructura del archivo
+| 14 secciones de Word; 7 capítulos principales y un apéndice
+identificados en el contenido Elementos insertados | 27 tablas y 37
+objetos gráficos (imágenes) Contenido técnico | Descripción de la placa,
+instalación, operación, teoría de funcionamiento, mantenimiento, lista
+de componentes y software D5BUG Archivo fuente analizado | Motorola
+MEK6802D5 Manual de Usuario.docx
